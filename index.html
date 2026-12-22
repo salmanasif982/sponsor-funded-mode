@@ -203,7 +203,7 @@ table.t tr.sel td{background:rgba(47,168,108,.12)}
 @media print{@page{size:1920px 1080px;margin:0}html,body{overflow:visible;height:auto;background:#000}#vp{position:static;transform:none!important}.s{position:relative;opacity:1!important;visibility:visible!important;page-break-after:always;height:1080px}.pre{opacity:1!important;transform:none!important}#bar,#prog,#toc,#editflag{display:none}.rk .tr{display:block!important}.fig .outline{stroke-dashoffset:0!important}.fig .body,.fig .glowb,.fig .flare,.mc{opacity:1!important;transform:none!important}.slate div{border-color:rgba(143,227,181,.6)}.s7 .g1,.s7 .g2,.s7 .g3,.s7 .g4{opacity:1}}
 </style></head>
 <body>
-<div id="prog"></div><div id="editflag">EDIT MODE · click any text · E or Esc to exit</div>
+<div id="prog"></div>
 <div id="vp">
 
 
@@ -214,7 +214,7 @@ table.t tr.sel td{background:rgba(47,168,108,.12)}
     <h1 data-step="2" data-e>Every athlete stops at this door. <em>Every day.</em></h1>
     <p data-step="3" data-e>Two seconds to check in. Thirty seconds to know if they're ready. And nobody owns this moment yet.</p>
   </div>
-  <div class="foot"><span>Salman Asif · Sponsor-Funded Mode</span><span>Press → · C contents · E edit · F fullscreen</span></div>
+  <div class="foot"><span>Salman Asif · Sponsor-Funded Mode</span><span>Press → · C contents · F fullscreen</span></div>
 </section>
 
 
@@ -401,7 +401,7 @@ table.t tr.sel td{background:rgba(47,168,108,.12)}
     <div><b>Company data:</b> $20k hardware per kiosk; $2k per kiosk per month; 2-kiosk pilot; $25–50k title sponsorship; 12–16 kiosk department portfolio (company's 2026 pilot proposal).</div>
     <div><b>Public benchmark:</b> athletics naming lists from $20–50k to $200–300k.</div>
     <div><b>Assumption · volume:</b> 4 / 12 / 20 sponsored programmes in years 1–3 (base); 60% truly new; 4% quarterly churn.</div>
-    <div><b>Assumption · sponsor money:</b> $36k a year per programme (midpoint); company brokers 40% of sponsors at a 15% fee.</div>
+    <div><b>Assumption · sponsor money:</b> $36k a year per programme (just below midpoint); company brokers 40% of sponsors at a 15% fee.</div>
     <div><b>Assumption · events:</b> 5 / 14 / 22 a year at $6k, 50% direct cost.</div>
     <div><b>Assumption · build:</b> MVP 550 h (range 450–650) in 6 weeks; phase 2 400 h in Q3, released only after the gate; $45/h blended; 15% maintenance.</div>
     <div><b>Assumption · run:</b> $300 per kiosk per quarter hosting and support; 20% hardware margin; 10% commission on first-year SaaS.</div>
@@ -413,7 +413,7 @@ table.t tr.sel td{background:rgba(47,168,108,.12)}
 </section>
 </div>
 
-<div id="bar"><button id="bPrev">←</button><button id="bNext">→</button><span id="cnt"></span><span class="sp"></span><button id="bToc">Contents (C)</button><button id="bEdit">Edit (E)</button><button id="bFs">Fullscreen (F)</button></div>
+<div id="bar"><button id="bPrev">←</button><button id="bNext">→</button><span id="cnt"></span><span class="sp"></span><button id="bToc">Contents (C)</button><button id="bFs">Fullscreen (F)</button></div>
 <div id="toc"></div>
 
 <script>
@@ -458,7 +458,7 @@ function prev(){if(step>0){step--;applyStep()}else if(cur>0){const p=cur-1;show(
 $('#bNext').onclick=next;$('#bPrev').onclick=prev;
 const toc=$('#toc');let g0='Main story';toc.innerHTML=`<div class="grp">${g0}</div>`;SL.forEach((s,i)=>{if(s.dataset.g){const g=document.createElement('div');g.className='grp';g.textContent=s.dataset.g;toc.appendChild(g)}const b=document.createElement('button');b.textContent=(i+1)+'. '+s.dataset.t;b.onclick=()=>{show(i,steps(s));toc.classList.remove('open')};toc.appendChild(b)});
 $('#bToc').onclick=()=>toc.classList.toggle('open');
-function edit(){const on=document.body.classList.toggle('edit');$$('[data-e]').forEach(e=>e.contentEditable=on)}$('#bEdit').onclick=edit;
+function edit(){const on=document.body.classList.toggle('edit');$$('[data-e]').forEach(e=>e.contentEditable=on)}
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}$('#bFs').onclick=fs;
 addEventListener('keydown',e=>{if(e.target.isContentEditable&&e.key!=='Escape')return;if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();
  if(['arrowright',' ','pagedown'].includes(k)){e.preventDefault();next()}else if(['arrowleft','pageup'].includes(k))prev();else if(k==='home')show(0);else if(k==='end')show(SL.length-1);
