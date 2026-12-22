@@ -538,7 +538,7 @@ function net(){const W=1500,Hh=760;let h='';const rnd=(()=>{let s=7;return()=>(s
  h+=`<g class="lab lab1b" opacity="0"><text x="${hub[0]}" y="${hub[1]-62}" text-anchor="middle" class="netlab">The whole department</text><text x="${hub[0]}" y="${hub[1]-44}" text-anchor="middle" class="netsub">12–16 kiosks (company's phase-2 proposal)</text></g>`;
  h+=`<g class="lab lab2" opacity="0"><text x="150" y="80" class="netlab">A conference of schools</text><text x="150" y="100" class="netsub">one sponsor buys the whole network</text></g>`;
  h+=`<g class="lab lab3" opacity="0"><text x="1180" y="150" class="netlab">The clinical edition</text><text x="1180" y="170" class="netsub">senior living and clinics, funded by health systems</text></g>`;
- NS.innerHTML=h;const film=$$('#film span');const setF=n=>film.forEach(f=>f.classList.toggle('on',+f.dataset.f<=n));setF(0);
+ NS.innerHTML=h;const film=$$('#film span');const setF=n=>{film.forEach(f=>f.classList.toggle('on',+f.dataset.f<=n));if(n)$('#clock').textContent=n<4?'Season '+n:'The universe'};setF(0);
  const sel=(q,op,attr)=>NS.querySelectorAll(q).forEach((e,i)=>T(()=>{e.style.transition='opacity .8s, stroke-opacity .8s';attr?e.setAttribute(attr,op):e.setAttribute('opacity',op)},i*18));
  const capSet=(c,u)=>{cap.classList.add('out');setTimeout(()=>{$('#capLine').textContent=c;$('#capSub').textContent=u;cap.classList.remove('out')},260)};
  T(()=>{setF(1);sel('.n0',1);sel('.n1',1);sel('.lab1',1)},600);
