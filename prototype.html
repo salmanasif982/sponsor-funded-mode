@@ -242,7 +242,7 @@ body.paused .st.ok{background:var(--g100);color:var(--g600)}
   <div class="reels" id="reels"><button data-r="1">Reel 1 · The athlete's morning</button><button data-r="2">Reel 2 · The people who say yes</button><button data-r="3">Reel 3 · The network</button></div>
   <div class="ctl"><button id="playBtn" class="on">❚❚ Director mode</button></div>
 </div>
-<div class="film" id="film" style="display:none"><span data-f="1">Film 1 · The locker room</span><span data-f="2">Film 2 · The conference</span><span data-f="3">Film 3 · The crossover</span><span data-f="4">The universe</span></div>
+<div class="film" id="film" style="display:none"><span data-f="1">Season 1 · The locker room</span><span data-f="2">Season 2 · The conference</span><span data-f="3">Season 3 · The crossover</span><span data-f="4">The universe</span></div>
 <div class="illus" id="illus" style="display:none">Illustrative scenario · demo data, fictional sponsor and athletes</div>
 
 <div class="stage" id="stage">
@@ -389,7 +389,7 @@ body.paused .st.ok{background:var(--g100);color:var(--g600)}
 <div class="guard" id="guard"><span class="pill" id="pill"></span><div class="why" id="why"></div></div>
 <div class="tl" id="tl"></div>
 <div class="hint">Space play/pause · ← → scenes · 1 2 3 reels · K kill switch</div>
-<div class="endcard" id="end"><b>Film 1. Next season.</b><span>Sponsors own the room, never the reading</span><button id="replay">↺ Watch again</button></div>
+<div class="endcard" id="end"><b>Season 1 starts now.</b><span>Sponsors own the room, never the reading</span><button id="replay">↺ Watch again</button></div>
 
 <script>
 (()=>{
@@ -541,9 +541,9 @@ function net(){const W=1500,Hh=760;let h='';const rnd=(()=>{let s=7;return()=>(s
  const sel=(q,op,attr)=>NS.querySelectorAll(q).forEach((e,i)=>T(()=>{e.style.transition='opacity .8s, stroke-opacity .8s';attr?e.setAttribute(attr,op):e.setAttribute('opacity',op)},i*18));
  const capSet=(c,u)=>{cap.classList.add('out');setTimeout(()=>{$('#capLine').textContent=c;$('#capSub').textContent=u;cap.classList.remove('out')},260)};
  T(()=>{setF(1);sel('.n0',1);sel('.n1',1);sel('.lab1',1)},600);
- T(()=>{sel('.n1b',1);sel('.lab1',0);sel('.lab1b',1);capSet('Film 1: one room becomes a department.','The same sponsor package, sold by the school\'s own sponsorship team.')},4200);
- T(()=>{setF(2);sel('.n2',1);sel('.l2','.55','stroke-opacity');sel('.lab1b',0);sel('.lab2',1);capSet('Film 2: the conference.','A sponsor stops buying one room and buys the daily check-in of an entire conference.')},8200);
- T(()=>{setF(3);sel('.n3',1);sel('.l3','.35','stroke-opacity');sel('.l3b','.9','stroke-opacity');sel('.lab3',1);capSet('Film 3: the crossover.','The same sponsor-safe layer moves into the clinical edition, funded by health systems, not ad brands.')},12400);
+ T(()=>{sel('.n1b',1);sel('.lab1',0);sel('.lab1b',1);capSet('Season 1: one room becomes a department.','The same sponsor package, sold by the school\'s own sponsorship team.')},4200);
+ T(()=>{setF(2);sel('.n2',1);sel('.l2','.55','stroke-opacity');sel('.lab1b',0);sel('.lab2',1);capSet('Season 2: the conference.','A sponsor stops buying one room and buys the daily check-in of an entire conference.')},8200);
+ T(()=>{setF(3);sel('.n3',1);sel('.l3','.35','stroke-opacity');sel('.l3b','.9','stroke-opacity');sel('.lab3',1);capSet('Season 3: the crossover.','The same sponsor-safe layer moves into the clinical edition, funded by health systems, not ad brands.')},12400);
  T(()=>{setF(4);sel('.ehr',1);capSet('The universe: a daily health check-in network nobody has to budget for.','EHR connects it when health-system demand is proven. Sponsors own the room, never the reading.')},16200);
  T(()=>{if(play)$('#end').classList.add('on')},20600);}
 /* resize */
